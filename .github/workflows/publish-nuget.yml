@@ -1,0 +1,33 @@
+name: Build and Publish to NuGet
+
+on:
+  push:
+    branches:
+      - main # Se ejecutará cada vez que hagas push a main
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0'
+
+      - name: Restaurar dependencias
+        run: dotnet restore
+
+      - name: Compilar proyecto (Build)
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Empaquetar (Pack)
+        run: dotnet pack --configuration Release --no-build --output ./nupkg
+
+      - name: Publicar en NuGet
+        env:
+          NUGET_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: dotnet nuget push ./nupkg/*.nupkg --api-key "$NUGET_KEY" --source https://nuget.org --skip-duplicate
