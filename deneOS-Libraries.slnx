@@ -1,7 +1,21 @@
 <Solution>
-  <Project Path="dosu.AI/dosu.AI.csproj" />
-  <Project Path="dosu.System/dosu.System.csproj" />
-  <Project Path="dosu.UI/dosu.UI.csproj" />
-  <Project Path="dosu/dosu.csproj" />
-  <Project Path="DPKCore/DPKCore.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="dosu.AI/dosu.AI.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="dosu.System/dosu.System.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="dosu.UI/dosu.UI.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="dosu/dosu.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="DPKCore/DPKCore.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
 </Solution>

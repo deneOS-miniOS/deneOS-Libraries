@@ -8,13 +8,30 @@
     <PublishSingleFile>true</PublishSingleFile>
 	  <SelfContained>true</SelfContained>
 	  <EnableWindowsTargeting>true</EnableWindowsTargeting>
+	  <Platforms>AnyCPU;x64</Platforms>
+	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <PackageId>dosu.UI</PackageId>
+	  <Title>UI extension for dosu (deneOS development)</Title>
+	  <Version>0.5.1</Version>
+	  <Authors>repoficialx</Authors>
+	  <Description>User Interface extension for dosu, deneOS System Utilities library for deneOS app development</Description>
+	  <RepositoryUrl>https://github.com/deneOS-miniOS/deneOS-Libraries</RepositoryUrl>
+	  <Copyright>(c) repoficialx 2026. MIT License.</Copyright>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

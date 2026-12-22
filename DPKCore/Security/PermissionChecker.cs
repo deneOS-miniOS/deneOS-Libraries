@@ -20,6 +20,8 @@ namespace DPKCore.Security
         public const string SYSTEM_UI = "system.ui";
         public const string SYSTEM_CORE = "system.core.access";
         public const string SYSTEM_SHELL = "system.shell.execute";
+        public const string CUSTOMIZATION_THEME_READ = "customization.theme.read";
+        public const string CUSTOMIZATION_THEME_WRITE = "customization.theme.write";
 
         public static bool HasPermission(Manifest manifest, string permission)
         {

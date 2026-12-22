@@ -7,6 +7,15 @@
     <PublishSingleFile>true</PublishSingleFile>
 	  <SelfContained>true</SelfContained>
 	  <EnableWindowsTargeting>true</EnableWindowsTargeting>
+	  <Platforms>AnyCPU;x64</Platforms>
+	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <PackageId>dosu.AI</PackageId>
+	  <Title>AI extension for dosu (deneOS development)</Title>
+	  <Version>0.5.1</Version>
+	  <Authors>repoficialx</Authors>
+	  <Description>Local AI extension for dosu, deneOS System Utilities library for deneOS app development</Description>
+	  <Copyright>(c) 2026 repoficialx. MIT License</Copyright>
+	  <RepositoryUrl>https://github.com/deneOS-miniOS/deneOS-Libraries</RepositoryUrl>
   </PropertyGroup>
 
 </Project>

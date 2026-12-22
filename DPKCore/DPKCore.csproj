@@ -7,13 +7,30 @@
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
 	  <EnableWindowsTargeting>true</EnableWindowsTargeting>
+	  <Platforms>AnyCPU;x64</Platforms>
+	  <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	  <PackageId>DPKCore</PackageId>
+	  <Title>DPKCore (for deneOS development)</Title>
+	  <Version>0.5.1</Version>
+	  <Authors>repoficialx</Authors>
+	  <Description>deneOS Package format for deneOS app development</Description>
+	  <Copyright>(c) 2026 repoficialx. MIT License.</Copyright>
+	  <RepositoryUrl>https://github.com/deneOS-miniOS/deneOS-Libraries</RepositoryUrl>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

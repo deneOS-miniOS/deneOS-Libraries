@@ -1,5 +1,6 @@
 ﻿using DPKCore.Models;
 using DPKCore.Security;
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using static dosu.UI.SysGUtils;
@@ -465,3 +466,70 @@ public class CustomMessageBox : Form
         }
 
     }
+
+public class Theming
+{
+    const string themeRegistryPath = @"Software\deneOS\Customization\";
+    // tema claro: 0, tema oscuro: 1
+    // se hace en reg binary pq mas adelante se pondran mas cosas tipo color de acento, etc
+    private static bool IsDarkMode => IsDarkThemeEnabled(new Manifest() { Permissions = [ "customization.theme.read" ] });
+    public static bool IsDarkThemeEnabled(Manifest manifest)
+    {
+        PermissionChecker.Require(manifest, PermissionChecker.CUSTOMIZATION_THEME_READ);
+        bool enabled = false;
+
+        using (RegistryKey? key = Registry.CurrentUser.OpenSubKey(themeRegistryPath))
+        {
+            if (key != null)
+            {
+                byte[]? settings = key.GetValue("settings") as byte[];
+
+                if (settings != null && settings.Length > 0)
+                {
+                    enabled = (settings[^1] & 1) != 0;
+                }
+            }
+        }
+        return enabled;
+    }
+    public enum Theme
+    {
+        Light = 0,
+        Dark = 1
+    }
+    public static void SetTheme(Theme theme, Manifest manifest)
+    {
+        PermissionChecker.Require(manifest, PermissionChecker.CUSTOMIZATION_THEME_WRITE);
+        
+        using (RegistryKey key = Registry.CurrentUser.OpenSubKey(themeRegistryPath, true))
+        {
+            byte[] settings = (byte[])key.GetValue("settings");
+            if ((int)theme == 1) settings[0] |= (byte)1;
+            if (theme == 0) settings[0] &= unchecked((byte)~1);
+        }
+    }
+    public static Color MainColor =>
+        IsDarkMode
+            ? Color.FromArgb(32, 32, 32)
+            : Color.FromArgb(243, 243, 243);
+
+    public static Color SecondaryColor =>
+        IsDarkMode
+            ? Color.FromArgb(45, 45, 45)
+            : Color.FromArgb(229, 229, 229);
+
+    public static Color BackgroundColor =>
+        IsDarkMode
+            ? Color.FromArgb(24, 24, 24)
+            : Color.FromArgb(255, 255, 255);
+
+    public static Color TextColor =>
+        IsDarkMode
+            ? Color.FromArgb(245, 245, 245)
+            : Color.FromArgb(26, 26, 26);
+
+    public static Color AccentColor =>
+        IsDarkMode
+            ? Color.FromArgb(96, 205, 255)
+            : Color.FromArgb(0, 120, 212);
+}
