@@ -22,8 +22,7 @@ namespace DPKCore.Security
             if (string.IsNullOrWhiteSpace(path))
                 throw new ArgumentException("Path is null or empty.");
 
-            string full = Path.GetFullPath(path);
-            return full.TrimEnd(Path.DirectorySeparatorChar);
+            return Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
         }
 
         public static bool IsInside(string basePath, string targetPath)
@@ -31,7 +30,14 @@ namespace DPKCore.Security
             string baseFull = Normalize(basePath);
             string targetFull = Normalize(targetPath);
 
-            return targetFull.StartsWith(baseFull, StringComparison.OrdinalIgnoreCase);
+            if (string.Equals(baseFull, targetFull, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            string baseWithSeparator = Path.EndsInDirectorySeparator(baseFull)
+                ? baseFull
+                : baseFull + Path.DirectorySeparatorChar;
+
+            return targetFull.StartsWith(baseWithSeparator, StringComparison.OrdinalIgnoreCase);
         }
 
         public static bool CanWriteUser(string path)
